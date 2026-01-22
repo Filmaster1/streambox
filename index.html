@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>StreamBox</title>
+  <style>
+    body{margin:0;font-family:system-ui;background:#0b0f17;color:#e8eefc}
+    header{padding:14px 16px;border-bottom:1px solid rgba(255,255,255,.1)}
+    .wrap{max-width:1000px;margin:0 auto;padding:16px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+    .card{background:#121a2a;border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:12px;cursor:pointer}
+    .player{aspect-ratio:16/9;width:100%;border:0;border-radius:16px;background:#000}
+    .muted{color:#a8b3cf}
+  </style>
+</head>
+<body>
+<header><b>StreamBox</b> <span class="muted">– streaming légal</span></header>
+
+<div class="wrap">
+  <h1 id="title">Choisis une vidéo</h1>
+  <iframe id="frame" class="player" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+
+  <h2>Catalogue</h2>
+  <div id="grid" class="grid"></div>
+</div>
+
+<script>
+  const videos = [
+    {
+      title: "Big Buck Bunny (officiel)",
+      embed: "https://www.youtube-nocookie.com/embed/aqz-KE-bpKQ"
+    },
+    {
+      title: "Sintel (officiel)",
+      embed: "https://www.youtube-nocookie.com/embed/eRsGyueVLvQ"
+    }
+  ];
+
+  const grid = document.getElementById("grid");
+  const frame = document.getElementById("frame");
+  const title = document.getElementById("title");
+
+  function play(v){
+    title.textContent = v.title;
+    frame.src = v.embed;
+  }
+
+  videos.forEach(v => {
+    const c = document.createElement("div");
+    c.className = "card";
+    c.textContent = v.title;
+    c.onclick = () => play(v);
+    grid.appendChild(c);
+  });
+
+  play(videos[0]);
+</script>
+</body>
+</html>
